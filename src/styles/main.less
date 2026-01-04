@@ -1,13 +1,63 @@
 @primary-color: #4CAF50;
+@secondary-color: #f4f4f4;
+@text-color: #333;
+@card-bg: white;
 @padding: 20px;
 
-body {
-    background-color: @primary-color;
-    padding: @padding;
-    font-family: Arial, sans-serif;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-h1 {
+body {
+    background-color: @secondary-color;
+    color: @text-color;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background-color: @primary-color;
     color: white;
+    padding: @padding;
     text-align: center;
+    margin-bottom: @padding;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 @padding;
+}
+
+.grid {
+    display: grid;
+    gap: @padding;
+    grid-template-columns: 1fr; // Mobile first
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr); // Tablet
+    }
+
+    @media (min-width: 1024px) {
+        grid-template-columns: repeat(4, 1fr); // Desktop
+    }
+}
+
+.card {
+    background-color: @card-bg;
+    padding: @padding;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    h2 {
+        color: @primary-color;
+        margin-bottom: 10px;
+    }
 }
